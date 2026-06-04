@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Course Explorer | Tech Learning Directory</title>
+  <meta name="description" content="Explore curated tech courses, roadmaps, projects, and real learning links across programming, cloud, data, AI, cybersecurity, and web development." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav-shell" aria-label="Main navigation">
+      <a class="brand" href="#top" aria-label="Course Explorer home">
+        <span class="brand-mark"><i class="fa-solid fa-compass"></i></span>
+        <span>Course Explorer</span>
+      </a>
+      <div class="nav-links">
+        <a href="#courses">Courses</a>
+        <a href="#roadmaps">Roadmaps</a>
+        <a href="#projects">Projects</a>
+        <a href="#saved">Saved</a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero-section">
+      <div class="hero-copy">
+        <p class="eyebrow">Curated tech learning directory</p>
+        <h1>Find a better course path without opening twenty random tabs.</h1>
+        <p class="hero-text">
+          Search real course links, compare learning options, save your favorites, and follow practical roadmaps for career-ready skills.
+        </p>
+        <div class="hero-actions">
+          <a class="primary-action" href="#courses"><i class="fa-solid fa-magnifying-glass"></i> Explore courses</a>
+          <a class="secondary-action" href="#roadmaps"><i class="fa-solid fa-route"></i> View roadmaps</a>
+        </div>
+      </div>
+      <aside class="hero-panel" aria-label="Platform highlights">
+        <div>
+          <span class="stat-number" id="courseCount">0</span>
+          <span class="stat-label">verified learning links</span>
+        </div>
+        <div>
+          <span class="stat-number">8</span>
+          <span class="stat-label">career tracks</span>
+        </div>
+        <div>
+          <span class="stat-number">4</span>
+          <span class="stat-label">guided roadmaps</span>
+        </div>
+      </aside>
+    </section>
+
+    <section class="quick-links" aria-label="Course category shortcuts">
+      <a href="python.html"><i class="fa-brands fa-python"></i> Python page</a>
+      <a href="webdev.html"><i class="fa-solid fa-code"></i> Web dev page</a>
+      <a href="datascience.html"><i class="fa-solid fa-chart-line"></i> Data science page</a>
+      <a href="aiml.html"><i class="fa-solid fa-robot"></i> AI and ML page</a>
+      <a href="cys.html"><i class="fa-solid fa-shield-halved"></i> Cybersecurity page</a>
+      <a href="cloud.html"><i class="fa-solid fa-cloud"></i> Cloud page</a>
+    </section>
+
+    <section class="section-shell" id="courses">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Smart catalog</p>
+          <h2>Explore courses</h2>
+        </div>
+        <p class="section-summary">Filter by topic, price, level, certificate support, and learning platform. Open real course links directly.</p>
+      </div>
+
+      <div class="toolbar" role="search">
+        <label class="search-field" for="searchInput">
+          <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+          <input id="searchInput" type="search" placeholder="Search Python, AWS, interview prep, Harvard..." autocomplete="off" />
+        </label>
+        <select id="categoryFilter" aria-label="Filter by category">
+          <option value="all">All categories</option>
+        </select>
+        <select id="priceFilter" aria-label="Filter by price">
+          <option value="all">All prices</option>
+          <option value="Free">Free</option>
+          <option value="Certificate">Certificate</option>
+          <option value="Paid">Paid</option>
+        </select>
+        <select id="levelFilter" aria-label="Filter by level">
+          <option value="all">All levels</option>
+          <option value="Beginner">Beginner</option>
+          <option value="Intermediate">Intermediate</option>
+          <option value="Advanced">Advanced</option>
+        </select>
+        <select id="sortFilter" aria-label="Sort courses">
+          <option value="recommended">Recommended</option>
+          <option value="rating">Highest rated</option>
+          <option value="duration">Shortest first</option>
+        </select>
+      </div>
+
+      <div class="result-bar">
+        <p><span id="resultCount">0</span> courses found</p>
+        <button class="text-button" id="clearFilters" type="button"><i class="fa-solid fa-rotate-left"></i> Reset filters</button>
+      </div>
+
+      <div class="course-grid" id="courseGrid" aria-live="polite"></div>
+      <p class="empty-state" id="emptyState" hidden>No courses match those filters. Try a broader search.</p>
+    </section>
+
+    <section class="section-shell muted-band" id="roadmaps">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Learning paths</p>
+          <h2>Roadmaps for faster decisions</h2>
+        </div>
+        <p class="section-summary">Pick a path, follow the order, then build proof-of-skill projects.</p>
+      </div>
+      <div class="roadmap-grid" id="roadmapGrid"></div>
+    </section>
+
+    <section class="section-shell" id="projects">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Portfolio builders</p>
+          <h2>Project ideas after each track</h2>
+        </div>
+        <p class="section-summary">Use these as mini capstones after completing any course path.</p>
+      </div>
+      <div class="project-grid" id="projectGrid"></div>
+    </section>
+
+    <section class="section-shell saved-section" id="saved">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Your shortlist</p>
+          <h2>Saved courses</h2>
+        </div>
+        <p class="section-summary">Saved courses are stored in your browser using localStorage.</p>
+      </div>
+      <div class="saved-list" id="savedList"></div>
+    </section>
+  </main>
+
+  <aside class="compare-tray" id="compareTray" aria-live="polite" hidden>
+    <div>
+      <strong>Compare list</strong>
+      <span id="compareCount">0 selected</span>
+    </div>
+    <button class="secondary-action small" id="openCompare" type="button"><i class="fa-solid fa-table-columns"></i> Compare</button>
+  </aside>
+
+  <dialog class="course-dialog" id="courseDialog">
+    <button class="icon-button dialog-close" id="closeDialog" type="button" aria-label="Close details">
+      <i class="fa-solid fa-xmark"></i>
+    </button>
+    <div id="dialogContent"></div>
+  </dialog>
+
+  <footer class="site-footer">
+    <p>Built as a practical static web app with real learning links, filters, saved courses, and roadmap guidance.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
